@@ -17,7 +17,7 @@
   </g>
 
   <rect x="40" y="300" width="190" height="72" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
-  <text x="135" y="328" text-anchor="middle" font-size="15" font-weight="500" fill="#0C447C">jc-agent-skills</text>
+  <text x="135" y="328" text-anchor="middle" font-size="15" font-weight="500" fill="#0C447C">JC Open Skills</text>
   <text x="135" y="350" text-anchor="middle" font-size="12" fill="#185FA5">29 自研 + 223 收录</text>
 
   <g>
@@ -61,14 +61,14 @@
   </g>
 
   <rect x="330" y="520" width="600" height="180" rx="12" fill="#EAF3DE" stroke="#639922"/>
-  <text x="356" y="550" font-size="14" font-weight="500" fill="#27500A">附录：另收录 224 个，本体都在仓库里</text>
+  <text x="356" y="550" font-size="14" font-weight="500" fill="#27500A">另收录 223 个技能</text>
   <g font-size="13" fill="#3B6D11">
     <text x="356" y="580">gingiris 增长手册 61 个</text>
     <text x="356" y="610">dbskill 内容方法论 35 个</text>
     <text x="356" y="640">Matt Pocock 工程实践 41 个</text>
-    <text x="356" y="670">营销增长套件 32 个</text>
-    <text x="660" y="580">工程类 21 个</text>
-    <text x="660" y="610">设计类 19 个</text>
+    <text x="356" y="670">营销增长与定价策略</text>
+    <text x="660" y="580">软件工程与测试</text>
+    <text x="660" y="610">界面设计与评审</text>
     <text x="660" y="640">GSAP 官方动画 8 个</text>
     <text x="660" y="670">广智销售宇宙 4 个 + 蒸馏工具</text>
   </g>

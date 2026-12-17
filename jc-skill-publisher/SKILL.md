@@ -1,6 +1,6 @@
 ---
 name: jc-skill-publisher
-description: 把本地库里的一个或多个 skill 发布到开源仓库 yht-4403/jc-agent-skills。固定五步——隐私扫描、复制清理、归类上架、更新 README 和地图、提交推送；发布后做本地版本归档。用户说「发布这个 skill」「推到 GitHub」「上架这套」时使用。不管本地库的启停和安装（归 jc-skill-installer），不做全量同步，不写新 skill（归 jc-skills-creator）。
+description: 把本地库里的一个或多个 skill 发布到开源仓库 yht-4403/jc-open-skills。固定五步——隐私扫描、复制清理、归类上架、更新 README 和地图、提交推送；发布后做本地版本归档。用户说「发布这个 skill」「推到 GitHub」「上架这套」时使用。不管本地库的启停和安装（归 jc-skill-installer），不做全量同步，不写新 skill（归 jc-skills-creator）。
 ---
 
 # JC Skill Publisher
@@ -9,8 +9,8 @@ description: 把本地库里的一个或多个 skill 发布到开源仓库 yht-4
 
 ## 仓库事实
 
-- 远程：`git@github.com:yht-4403/jc-agent-skills.git`
-- 本地克隆：没有就克隆到当前工作区，有就 `git pull` 后再动
+- 远程：`git@github.com:yht-4403/jc-open-skills.git`
+- 先核对 `origin` 的所有者和仓库名。现有克隆保留原目录名。用 `git fetch origin` 检查远端，只有工作区干净且能快进时才用 `git merge --ff-only origin/main`。如果本地有独立提交或预览改动，用远端最新版本的独立副本处理本次发布，保留原工作区。
 - 结构：自研 skill 在根目录（jc- 前缀），收录合集也放根目录（gingiris-skills/、dbskill/ 等保持原目录结构）
 - 主区八套和附录类别写在 README 里，新增类别先和人确认
 
@@ -39,13 +39,13 @@ description: 把本地库里的一个或多个 skill 发布到开源仓库 yht-4
 
 ### 4. 更新 README 和地图
 
-每加一个 skill，检查五处：
+按当前 README 的结构更新以下内容。
 
-1. 开头计数（自研 N 个 + 收录 M 个）
-2. 所属套件的 bullet 列表（一句话「遇到什么问题所以做了它」）
-3. 该套件的安装提示词里的目录清单
-4. 附录表格的数量和代表（收录类）
-5. `assets/repo-map.svg` 的根节点计数，结构变了才改分支
+- 统计自研技能和收录技能。自研按根目录中带有 `SKILL.md` 的 `jc-*` 目录计数。收录合集按各自的技能索引计数，排除归档和重复的嵌套副本。
+- 在对应套装的使用示例中说明这个技能解决了什么问题，链接到技能目录。独立工具放在「单件工具」。
+- 核对安装示例、套装依赖、目录链接和页内跳转。
+- 第三方技能放在「收录技能」，保留来源和许可说明。
+- 如果仓库保留了 `assets/repo-map.svg`，同步仓库名和各处数量。检查 README 与地图的统计结果是否一致。
 
 ### 5. 提交推送 + 本地归档
 
