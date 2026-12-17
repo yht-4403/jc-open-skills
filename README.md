@@ -1,160 +1,116 @@
-# jc-agent-skills
+# JC Open Skills
 
-29 个自研 Agent Skill，各自管一类具体问题；附录另收录 223 个。不用懂原理，按你遇到的问题选一套，复制提示词发给你的 AI，它自己装好。
+JC Open Skills 是 JC Skills 的公开精选版，包含 **29 个自研技能**，另收录 **223 个技能**。
 
-![29 个自研技能按问题分成的八套，附录另收录 223 个](assets/repo-map.svg)
+[安装技能](#让-ai-安装技能) · [8 个套装](#按任务选套装) · [6 个单件工具](#单件工具) · [收录技能](#收录技能)
 
-## 按问题选一套
+## 用三条工作记录写一句周报
 
-### AI 说话假、回复一大段看不懂：易读输出套
+装好[工作套](#工作套)后，把下面的记录换成自己的，发给 AI。
 
-- [`jc-no-ai-flavor-latest`](jc-no-ai-flavor-latest/)：AI 回复又长又假、看着累，所以做了它。管结论先行、篇幅和文味，目标是 30 秒看懂一条回复。
-- [`jc-markdown-visual-writer-latest`](jc-markdown-visual-writer-latest/)：纯文字看不懂、想先看图，所以做了它。用 Mermaid 把流程和结构画出来。
+> 用 `jc-report` 给项目负责人写一句周报，说明问题解决到哪一步，什么时候上线。
+>
+> - 周一，发现用户连点两次「提交订单」会生成两笔订单。
+> - 周三，修复了重复下单的问题。
+> - 周五，测试通过，计划下周二上线。
 
-这套是其他几套的底座，建议第一个装。
+**周报示例**　重复下单问题已修复并通过测试，计划下周二上线。
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-no-ai-flavor-latest、jc-markdown-visual-writer-latest 这两个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么，从下一条回复起按 jc-no-ai-flavor-latest 的规则输出。
-```
+## 让 AI 安装技能
 
-验证：随便问个复杂问题，看它是不是先给结论、段落变短。
-
-### 做产品先理体验流程：产品体验套
-
-我们的理念：先把用户体验流程梳理清楚，所有流程想明白了，再进入详细开发和决策。
-
-- [`about-face-4`](about-face-4/)：Cooper 的目标导向设计，动手前把目标、场景、体验流程想清楚。
-- [`shape-dev-requirements`](shape-dev-requirements/)：开发对接前，把业务背景、目标和关键约束问透。
-- [`jc-frontend-uiux`](jc-frontend-uiux/)：进入设计后，先定设计预算，生成后照清单自查。
-- [`jc-frontend-workflow`](jc-frontend-workflow/)：整体重设计时，先出独立原型，再分批迁入正式代码。
-- [`jc-design-teardown`](jc-design-teardown/)：看到好设计想学又不知道从哪拆，所以做了它。截图加逐项拆解：布局、配色、字体、动效、组件，产出可复用的设计笔记。
+把这段话发给能在电脑上运行命令的 AI。安装工作套时需要先装易读输出套。
 
 ```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 about-face-4、shape-dev-requirements、jc-frontend-uiux、jc-frontend-workflow、jc-design-teardown 这五个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么。
+请从 https://github.com/yht-4403/jc-open-skills 安装「工作套」。
+先读 README。如果有依赖的套装，先装好它们。
+把每个技能的完整目录复制到当前客户端的 skills 目录，跳过已有的同名目录。
+装好后告诉我装了哪些、怎么用、还需要配置哪些工具。
 ```
 
-验证：让它做一个页面，看它是不是先问目标和用户流程，而不是直接甩代码。
+- 安装**其他套装**时，把「工作套」换成下文任一套装名。
+- **只装一个技能**时，用技能目录名替换「工作套」，例如 `jc-bookmarks`。
+- **安装全部自研技能**时，把「工作套」换成「仓库根目录下所有以 `jc-` 开头的 29 个技能」。这种装法不包含产品体验套里的 `about-face-4` 和 `shape-dev-requirements`。
 
-### 复杂机制听不懂：通俗讲解套
+手动安装时，把含有 `SKILL.md` 的整个目录复制到客户端的技能目录。WorkBuddy 默认用 `~/.workbuddy/skills/`，Claude Code 用 `~/.claude/skills/`，Codex 用 `~/.codex/skills/`。
 
-- [`jc-plain-explainer`](jc-plain-explainer/)：问机制原理时 AI 净说术语，所以做了它。它用一个具体例子带你走完一遍真实过程。
-- [`jc-html-lecture`](jc-html-lecture/)：听完想留一份能标注、能补充的讲解页，所以做了它。
+## 按任务选套装
 
-先装易读输出套。
+### 易读输出套
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-plain-explainer、jc-html-lecture 这两个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么，之后我问机制原理时按它们的规则讲。
-```
+- [精简回复](jc-no-ai-flavor-latest/) · 先给结论，保留影响判断的条件和下一步。
+- [图解流程](jc-markdown-visual-writer-latest/) · 在 Markdown 里用 Mermaid 画出流程和结构。
 
-验证：问一个一直觉得抽象的机制，比如「HTTPS 握手」，看它是不是用具体例子讲。
+### 产品体验套
 
-### 要系统学一个陌生领域：学习套
+- [目标导向设计](about-face-4/) · 先弄清谁在什么场景下使用产品，要完成什么任务。
+- [开发需求](shape-dev-requirements/) · 在交给开发前，逐项确认业务目标、用户流程、范围和约束。
+- [界面设计](jc-frontend-uiux/) · 先确定页面要放哪些信息、分几层、用几种颜色，完成后逐项检查。
+- [页面重设计](jc-frontend-workflow/) · 先做独立原型，再分批迁入正式代码。
+- [设计拆解](jc-design-teardown/) · 结合截图分析布局、配色、字体、动效和组件，整理成设计笔记。
 
-- [`jc-learning-map`](jc-learning-map/)：面对陌生领域不知道从哪下手，所以做了它。先给你画一张知识地图，标出卡点和第一步。
-- [`jc-learning`](jc-learning/)：地图有了想逐个深入，所以做了它。
+### 通俗讲解套
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-learning、jc-learning-map 这两个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么。
-```
+先装[易读输出套](#易读输出套)。
 
-验证：让它给一个陌生领域画学习地图，看是不是先出全景再讲细节。
+- [讲解复杂机制](jc-plain-explainer/) · 用一个例子讲清每一步发生了什么、为什么这样做。
+- [制作讲解页](jc-html-lecture/) · 把讲解做成 HTML 页面，标出没看懂的地方，继续追问。
 
-### 写文案、发内容：写作套
+### 学习套
 
-- [`jc-voice`](jc-voice/)：AI 写的东西不像你写的，所以做了它。仓库里是脱敏示例，把手写原文换进 references/ 才有完整效果。
-- [`jc-site-copy`](jc-site-copy/)：官网、落地页文案写出来没重点，所以做了它。
-- [`jc-knowledge-capture`](jc-knowledge-capture/)：对话和灵感散在各处，想整理成能回顾的文档，所以做了它。
-- [`jc-daily-thought-social-publisher-v5`](jc-daily-thought-social-publisher-v5/)：长文想改成社媒能发的短文，所以做了它。
+- [学习地图](jc-learning-map/) · 画出一个领域的知识结构，标出难点和学习起点。
+- [专题学习](jc-learning/) · 从地图里选一个知识点，逐步深入。
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-voice、jc-site-copy、jc-knowledge-capture、jc-daily-thought-social-publisher-v5 这四个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么、什么时候触发。
-```
+### 写作套
 
-### 日报周报、工作对接：工作套
+- [个人文风](jc-voice/) · 仓库提供脱敏示例。要模仿自己的文风，请在本地用亲笔写的文章替换 `references/` 里的样文。
+- [网站文案](jc-site-copy/) · 为官网和落地页提炼重点、撰写文案。
+- [整理笔记](jc-knowledge-capture/) · 把散落在对话里的想法整理成文档。
+- [社交媒体短文](jc-daily-thought-social-publisher-v5/) · 把长文改写成适合社交平台发布的短文。
 
-- [`jc-report`](jc-report/)：周报写出来全是技术细节、领导看不懂，所以做了它。
-- [`jc-work-coordination`](jc-work-coordination/)：情况说明发出去对方不知道要干嘛，所以做了它。
-- [`jc-decision-grade`](jc-decision-grade/)：方案讨论半天没人敢拍板，所以做了它。
-- [`jc-project-loop`](jc-project-loop/)：长项目跨好几次对话，每次都从头讲，所以做了它。
+### 工作套
 
-先装易读输出套。
+先装[易读输出套](#易读输出套)。
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-report、jc-work-coordination、jc-decision-grade、jc-project-loop 这四个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么。
-```
+- [日报和周报](jc-report/) · 按读者关心的问题整理工作记录，分清已完成、已验证和计划中的事。
+- [工作对接](jc-work-coordination/) · 写清当前情况、需要谁配合、下一步做什么。
+- [方案决策](jc-decision-grade/) · 比较备选方案，列出取舍和需要拍板的事项。
+- [跟进长期项目](jc-project-loop/) · 记录项目进展和待办，换个对话也能接着做。
 
-验证：把一周的工作流水发给它出周报，看有没有测试计数、错误码这类不该出现的细节。
+### 调研套
 
-### 调研公司、整理录音、给复杂问题找答案：调研套
+- [查找解决方案](jc-find-standard-answer/) · 对照理论、成功案例和反例，说明解法在什么条件下适用。
+- [公司调研](jc-company-research/) · 先确定调研要回答的问题，再决定查哪些资料、查多深。
+- [录音转写](jc-audio-transcriber/) · 把多段录音合成一份逐字稿。默认使用本地语音识别，安装前请看[环境要求](jc-audio-transcriber/SKILL.md)。
 
-- [`jc-find-standard-answer`](jc-find-standard-answer/)：遇到一个复杂问题，想知道这个领域历史上最好是怎么解的，所以做了它。先挖可信理论，再对照成功、失败和反例，给出带条件的标准答案。
-- [`jc-company-research`](jc-company-research/)：调研一家公司越查越散，所以做了它。先定这次调研支撑什么输出，再倒推查多深。
-- [`jc-audio-transcriber`](jc-audio-transcriber/)：一堆录音想变成能搜的文字，所以做了它。依赖本地 ASR 工具链，装前看它 SKILL.md 里的环境要求。
+### 技能工程套
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-find-standard-answer、jc-company-research、jc-audio-transcriber 这三个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么、需要什么环境。
-```
+- [创建技能](jc-skills-creator/) · 判断一项任务是否值得做成技能，编写正反例并评测。
+- [管理技能](jc-skill-installer/) · 安装、启停、管理版本，在多个客户端之间同步。
+- [发布技能](jc-skill-publisher/) · 发布前检查隐私信息，给技能分类并更新 README。
 
-### 想自己写 skill：技能工程套
+## 单件工具
 
-- [`jc-skills-creator`](jc-skills-creator/)：想写 skill 但不知道值不值得写、怎么写，所以做了它。
-- [`jc-skill-installer`](jc-skill-installer/)：skill 多了管不过来，所以做了它。
-- [`jc-skill-publisher`](jc-skill-publisher/)：skill 写完了想发到开源仓库，所以做了它。隐私扫描、归类上架、更新 README 一把走。
+- [整理浏览器收藏夹](jc-bookmarks/)
+- [把日常英语做成词块卡片](jc-english-chunk-cards/)
+- [制作品牌广告](jc-quiet-ad/)
+- [编写客户使用指南](jc-client-howto-guide/)
+- [拆解文章和课程中的概念](jc-concept-deconstruct/)
+- [发布到飞书或腾讯文档](jc-rich-doc-publisher/) · 请先配置目标平台的工具，如飞书 CLI 或腾讯文档 MCP。
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把 jc-skills-creator、jc-skill-installer、jc-skill-publisher 这三个目录复制到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完告诉我每个管什么。
-```
+## 收录技能
 
-### 单件工具
+- [gingiris 增长实战手册](gingiris-skills/) · 61 个技能，涵盖用户访谈、内容增长、SEO、GEO 和产品发布。
+- [dbskill 内容方法论](dbskill/) · 35 个技能，涵盖内容创作、传播和拆解。
+- [Matt Pocock 工程实践](mattpocock-skills/) · 41 个技能，涵盖测试驱动开发、代码评审和调试。
+- 营销增长 · [定价策略](pricing-strategy/)、[SEO 检查](seo-audit/)。
+- 软件工程 · [整洁架构](clean-architecture/)、[Playwright 测试](playwright-skill/)。
+- 设计与动画 · [配色](better-colors/)、[界面评审](impeccable/)、[GSAP 动画](gsap-core/)。
+- [广智销售宇宙](guangzhi-b2b-sales/) · 商机跟进、销售通话复盘和场景话术。
 
-这几个单独装就有用：
+我们用[炼技 SkillForge](multi-source-skill-forge/) 把《广智销售宇宙》整理成了 4 个销售技能。你也可以用它从书、课程或播客里提炼技能，保留每个技能的原文依据。
 
-- [`jc-bookmarks`](jc-bookmarks/)：浏览器收藏夹攒了几千条没法用，所以做了它。
-- [`jc-english-chunk-cards`](jc-english-chunk-cards/)：学英语不想背单词书，想把日常语料做成卡片，所以做了它。
-- [`jc-quiet-ad`](jc-quiet-ad/)：想做不像广告的品牌广告，所以做了它。
-- [`jc-client-howto-guide`](jc-client-howto-guide/)：产品交付了客户不会用，所以做了它。
-- [`jc-concept-deconstruct`](jc-concept-deconstruct/)：读完文章、课程想拆成能用的概念，所以做了它。
-- [`jc-rich-doc-publisher`](jc-rich-doc-publisher/)：文章要发给客户或对外展示，想一键变成飞书、腾讯文档里排版好看的格式，所以做了它。依赖飞书 CLI 和腾讯文档 MCP，装前需要这两个工具。
+## 来源与许可
 
-## 想全装
+Matt Pocock 系列来自 `mattpocock/skills`，GSAP 系列由官方提供。部分社区技能的原作者不详。
 
-```text
-克隆 https://github.com/yht-4403/jc-agent-skills ，把仓库里 jc- 开头的技能目录全部复制（或软链）到我当前平台的 skills 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，Codex 是 ~/.codex/skills/）。装完列出装了哪些、各自什么时候触发。
-```
-
-## 附录：本地还收集了什么
-
-除了上面 27 个 jc 系 skill，本地库还收了约 200 个。按类整理，本体都在仓库里，点链接就能看：
-
-| 类别 | 解决什么 | 数量 | 代表 |
-| --- | --- | --- | --- |
-| [gingiris 增长实战手册](gingiris-skills/) | 增长全链路 SOP：UGC 矩阵、用户访谈、SEO/GEO、KOL 投放、Product Hunt 发布、GTM | 61 | gingiris-ugc-matrix、gingiris-user-interview |
-| [dbskill 内容方法论](dbskill/) | 内容创作、传播、拆解的成套打法 | 35 | dbs、dbs-deconstruct |
-| [Matt Pocock 工程实践](mattpocock-skills/) | TS 和前端工程：TDD、代码评审、调试 | 41 | tdd、code-review |
-| 营销增长套件 | 转化优化、SEO、邮件、定价、广告 | 32 | [pricing-strategy](pricing-strategy/)、[seo-audit](seo-audit/) |
-| 工程类 | 架构、后端、测试、部署 | 21 | [clean-architecture](clean-architecture/)、[playwright-skill](playwright-skill/) |
-| 设计类 | 品牌、配色、界面评审 | 18 | [better-colors](better-colors/)、[impeccable](impeccable/) |
-| GSAP 官方 | 网页动画 | 8 | [gsap-core](gsap-core/) |
-| [广智销售宇宙](guangzhi-b2b-sales/) | B2B 销售全流程：商机跟进、通话复盘、100 场景话术 | 4 | guangzhi-b2b-sales、sales-script-system |
-
-广智销售宇宙是我们用开源的 [`multi-source-skill-forge`](multi-source-skill-forge/)（炼技 SkillForge）把《广智销售宇宙》整本书蒸馏出来的：喂书进去，产出带原文依据、可独立调用、能压力测试的成套技能。想蒸馏自己的书、课程或播客，装它。
-
-来源说明：Matt Pocock 系列原版在 GitHub（mattpocock/skills），GSAP 是官方技能，其余为社区收集，部分原作者不明。
-
-## 这些 skill 是怎么做出来的
-
-做法只有一条主线：先把要解决的问题说清楚，再让 AI 去找这个专业领域历史上最好的解法——谁解决过、用什么理论、用什么工具，然后一比一复刻，详细到他们用什么工具我们就用什么工具。比如复刻一个人的语言习惯，就去找语言修辞学和刑侦语言鉴定的底层论文，而不是凭感觉总结。
-
-做出来之后不算完：写正例反例，跑多轮机器评测，按 V1、V2、V3 加 latest 的版本管理一路迭代，直到在日常工作里稳定好用。
-
-这条主线的每一步自己都固化成了 skill，也在仓库里：
-
-- [`jc-find-standard-answer`](jc-find-standard-answer/)：负责「找这个领域历史上最好的解法」这一步，挖理论、对照成功失败反例、给带条件的答案。
-- [`jc-skills-creator`](jc-skills-creator/)：负责「把它写成一个值得存在的 skill」这一步，含正例反例和评测怎么跑。
-- [`jc-skill-installer`](jc-skill-installer/)：负责版本管理和多平台同步，V1、V2 加 latest 的迭代靠它落地。
-
-安装提示词见上面的「调研套」和「技能工程套」。
-
-## License
-
-[MIT](LICENSE)
+本仓库采用 [MIT 许可证](LICENSE)。收录技能如附有单独的许可说明，请一并查阅。
