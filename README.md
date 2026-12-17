@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/yht-4403/yht-4403/releases/download/readme-media/jc-open-skills.png" width="320" alt="JC Open Skills">
+  <img src="https://assets.onlybuiltcounts.cn/jc/github/jc-open-skills/jc-open-skills-logo-7060f0f2a945.webp" width="320" alt="JC Open Skills">
 </p>
 
 <p align="center"><strong>把产品设计、开发、调研和写作方法装进你的 AI 助手。</strong></p>
@@ -7,11 +7,11 @@
 <p align="center">
   <a href="#安装">安装</a> ·
   <a href="GUIDE.md">技能目录</a> ·
-  <a href="https://github.com/yht-4403/yht-4403/releases/download/readme-media/jc-contrast.mp4">下载 10 秒演示</a>
+  <a href="https://assets.onlybuiltcounts.cn/jc/github/jc-open-skills/jc-contrast-65ac08222567.mp4">观看 10 秒演示</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/yht-4403/yht-4403/releases/download/readme-media/jc-contrast.mp4"><img src="https://github.com/yht-4403/yht-4403/releases/download/readme-media/jc-contrast.webp" width="100%" alt="运行界面设计技能的颜色检查脚本，调整文字颜色并重新测量对比度"></a>
+  <a href="https://assets.onlybuiltcounts.cn/jc/github/jc-open-skills/jc-contrast-65ac08222567.mp4"><img src="https://assets.onlybuiltcounts.cn/jc/github/jc-open-skills/jc-contrast-7c812d2eef74.webp" width="100%" alt="运行界面设计技能的颜色检查脚本，调整文字颜色并重新测量对比度"></a>
 </p>
 
 JC Skills 的公开精选版，含 **29 个自研技能**和 **223 个收录技能**。每个技能提供一类任务的操作说明、参考资料或脚本，可单独安装，也可按任务选用[八个套装](GUIDE.md)。
